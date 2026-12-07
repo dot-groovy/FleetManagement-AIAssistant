@@ -1,4 +1,5 @@
--Built a full-stack ASP.NET Core MVC web application to manage drivers, vehicles and maintenance records.  
+Built a full-stack ASP.NET Core MVC web application to manage drivers, vehicles and maintenance records.
+
 -Integrated an AI assistant that answers natural-language questions about fleet data using LLM function calling, with read-only, GDPR-aware data access.  
 -Implemented role-based access control (Admin/User) with ASP.NET Core Identity.  
 -Designed a SQL Server database with EF Core migrations, stored procedures and audit triggers to log deletions.  
