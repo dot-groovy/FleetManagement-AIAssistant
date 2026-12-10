@@ -14,20 +14,17 @@ public class ExportController : Controller
     private readonly ApplicationDbContext _context;
     private readonly IEmailService _emailService;
 
-    // Construtor - recebe acesso à base de dados e ao serviço de email
     public ExportController(ApplicationDbContext context, IEmailService emailService)
     {
         _context = context;
         _emailService = emailService;
     }
 
-    // Mostra a página de exportação com as opções de PDF e email
     public IActionResult Index()
     {
         return View();
     }
 
-    // Gera o PDF e envia por email para o endereço indicado
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> EnviarEmail(string tipo, string email)
@@ -40,6 +37,7 @@ public class ExportController : Controller
         tipo = tipo?.ToLower() ?? "";
         byte[] pdfBytes;
         string fileName;
+
         switch (tipo)
         {
             case "motorista":
@@ -63,6 +61,7 @@ public class ExportController : Controller
             default:
                 return RedirectToAction(nameof(Index));
         }
+
         try
         {
             var subject = $"Exportação - {fileName}";
@@ -77,12 +76,12 @@ public class ExportController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // Gera o PDF e faz o download direto no browser
     public async Task<IActionResult> ExportPdf(string tipo)
     {
         tipo = tipo?.ToLower() ?? "";
         byte[] pdfBytes;
         string fileName;
+
         switch (tipo)
         {
             case "motorista":
@@ -109,7 +108,6 @@ public class ExportController : Controller
         return File(pdfBytes, "application/pdf", fileName);
     }
 
-    // Cria o ficheiro PDF com a lista de motoristas
     private static byte[] GenerateMotoristasPdf(List<Motorista> motoristas)
     {
         var document = Document.Create(container =>
@@ -121,6 +119,7 @@ public class ExportController : Controller
                 page.Header().Text("Motoristas - Gestão de Frota").FontSize(20).Bold();
                 page.Content().Column(col =>
                 {
+
                     col.Item().Table(table =>
                     {
                         table.ColumnsDefinition(columns =>
@@ -154,7 +153,6 @@ public class ExportController : Controller
         return document.GeneratePdf();
     }
 
-    // Cria o ficheiro PDF com a lista de veículos
     private static byte[] GenerateVeiculosPdf(List<Veiculo> veiculos)
     {
         var document = Document.Create(container =>
@@ -199,7 +197,6 @@ public class ExportController : Controller
         return document.GeneratePdf();
     }
 
-    // Cria o ficheiro PDF com a lista de manutenções
     private static byte[] GenerateManutencoesPdf(List<Manutencao> manutencoes)
     {
         var document = Document.Create(container =>

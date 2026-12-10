@@ -2,11 +2,11 @@ using Microsoft.Extensions.AI;
 
 namespace GestaoFrota.Services;
 
-// Papel: "utilizador" ou "assistente"
 public record MensagemChat(string Papel, string Texto);
 
 public class AssistenteService(IChatClient chatClient, FrotaTools tools)
 {
+
     private const string SystemPromptPt = """
         És o assistente da aplicação Gestão de Frota.
         Responde sempre em português de Portugal, mesmo que o histórico da conversa esteja noutra língua, de forma curta, clara e natural, como numa conversa.
@@ -31,9 +31,9 @@ public class AssistenteService(IChatClient chatClient, FrotaTools tools)
         Amounts are in euros, write them as €1,234.56.
         """;
 
-    // Envia a pergunta ao modelo, com o histórico e as ferramentas que ele pode chamar
     public async Task<string> PerguntarAsync(string pergunta, IEnumerable<MensagemChat> historico, string idioma)
     {
+
         var systemPrompt = idioma == "en"
             ? $"{SystemPromptEn}\nToday's date: {DateTime.Today:yyyy-MM-dd}."
             : $"{SystemPromptPt}\nData de hoje: {DateTime.Today:yyyy-MM-dd}.";

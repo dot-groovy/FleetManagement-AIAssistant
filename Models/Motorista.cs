@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 namespace GestaoFrota.Models;
 
-// Modelo que representa um motorista da frota
 public class Motorista
 {
     public int Id { get; set; }
@@ -22,6 +21,5 @@ public class Motorista
     [StringLength(20)]
     public string Telefone { get; set; } = null!;
 
-    // Lista de veículos associados a este motorista
     public ICollection<Veiculo> Veiculos { get; set; } = new List<Veiculo>();
 }

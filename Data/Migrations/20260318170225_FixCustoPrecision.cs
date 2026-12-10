@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 #nullable disable
 namespace GestaoFrota.Data.Migrations
 {
+
     public partial class FixCustoPrecision : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)

@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GestaoFrota.Services;
 
-// Só expõe dados não pessoais (sem NIF nem telefone) - RGPD
 public class FrotaTools(ApplicationDbContext db)
 {
     [Description("Resumo geral da frota: número de veículos, motoristas e manutenções, custo total e data da última manutenção")]
@@ -27,6 +26,7 @@ public class FrotaTools(ApplicationDbContext db)
         [Description("Matrícula do veículo (opcional). Omitir para todos os veículos")] string? matricula = null)
     {
         var query = db.Manutencoes.AsQueryable();
+
         if (!string.IsNullOrWhiteSpace(matricula))
         {
             var filtro = matricula.Trim();
@@ -68,6 +68,7 @@ public class FrotaTools(ApplicationDbContext db)
     public async Task<object> CustoTotalPorMes(
         [Description("Ano (opcional). Omitir para usar o ano atual")] int? ano = null)
     {
+
         var anoConsulta = ano ?? DateTime.Today.Year;
         return await db.Manutencoes
             .Where(m => m.Data.Year == anoConsulta)

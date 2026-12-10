@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 #nullable disable
 namespace GestaoFrota.Data.Migrations
 {
+
     public partial class AddTriggerVeiculo : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)

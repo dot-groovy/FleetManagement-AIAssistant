@@ -14,20 +14,17 @@ namespace GestaoFrota.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Construtor - recebe acesso à base de dados
         public ManutencoesController(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        // Lista todas as manutenções com o veículo associado
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Manutencoes.Include(m => m.Veiculo);
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // Mostra os detalhes de uma manutenção
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -44,9 +41,9 @@ namespace GestaoFrota.Controllers
             return View(manutencao);
         }
 
-        // Mostra o formulário para criar uma manutenção
         public IActionResult Create()
         {
+
             var veiculos = _context.Veiculos.OrderBy(v => v.Matricula).ToList();
             var items = new List<SelectListItem> { new SelectListItem("-- Selecione um Veículo --", "") };
             items.AddRange(veiculos.Select(v => new SelectListItem(v.Matricula, v.Id.ToString())));
@@ -56,7 +53,6 @@ namespace GestaoFrota.Controllers
             return View();
         }
 
-        // Guarda a nova manutenção na base de dados
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Data,Tipo,Custo,VeiculoId")] Manutencao manutencao)
@@ -76,7 +72,6 @@ namespace GestaoFrota.Controllers
             return View(manutencao);
         }
 
-        // Mostra o formulário para editar uma manutenção
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -92,7 +87,6 @@ namespace GestaoFrota.Controllers
             return View(manutencao);
         }
 
-        // Guarda as alterações da manutenção na base de dados
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Data,Tipo,Custo,VeiculoId")] Manutencao manutencao)
@@ -110,6 +104,7 @@ namespace GestaoFrota.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
+
                     if (!ManutencaoExists(manutencao.Id))
                     {
                         return NotFound();
@@ -125,7 +120,6 @@ namespace GestaoFrota.Controllers
             return View(manutencao);
         }
 
-        // Mostra a página de confirmação para apagar 
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -143,7 +137,6 @@ namespace GestaoFrota.Controllers
             return View(manutencao);
         }
 
-        // Apaga a manutenção da base de dados 
         [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -158,7 +151,6 @@ namespace GestaoFrota.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Lista manutenções de um veículo usando a Stored Procedure
         public async Task<IActionResult> PorVeiculo(int? id)
         {
             if (id == null)
@@ -170,6 +162,7 @@ namespace GestaoFrota.Controllers
             {
                 return NotFound();
             }
+
             var dados = await _context.Manutencoes
                 .FromSqlRaw("EXEC sp_GetManutencoesPorVeiculo {0}", id)
                 .ToListAsync();
@@ -177,7 +170,6 @@ namespace GestaoFrota.Controllers
             return View(dados);
         }
 
-        // Verifica se a manutenção existe na base de dados
         private bool ManutencaoExists(int id)
         {
             return _context.Manutencoes.Any(e => e.Id == id);

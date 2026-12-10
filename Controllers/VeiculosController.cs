@@ -14,20 +14,17 @@ namespace GestaoFrota.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Construtor - recebe acesso à base de dados
         public VeiculosController(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        // Lista todos os veículos com o motorista associado
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Veiculos.Include(v => v.Motorista);
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // Mostra os detalhes de um veículo
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -44,9 +41,9 @@ namespace GestaoFrota.Controllers
             return View(veiculo);
         }
 
-        // Mostra o formulário para criar um veículo
         public IActionResult Create()
         {
+
             var motoristas = _context.Motoristas.OrderBy(m => m.Nome).ToList();
             var items = new List<SelectListItem> { new SelectListItem("-- Selecione um Motorista --", "") };
             items.AddRange(motoristas.Select(m => new SelectListItem(m.Nome, m.Id.ToString())));
@@ -56,7 +53,6 @@ namespace GestaoFrota.Controllers
             return View();
         }
 
-        // Guarda o novo veículo na base de dados
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Matricula,Marca,Modelo,MotoristaId")] Veiculo veiculo)
@@ -74,7 +70,6 @@ namespace GestaoFrota.Controllers
             return View(veiculo);
         }
 
-        // Mostra o formulário para editar um veículo
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -90,7 +85,6 @@ namespace GestaoFrota.Controllers
             return View(veiculo);
         }
 
-        // Guarda as alterações do veículo na base de dados
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Matricula,Marca,Modelo,MotoristaId")] Veiculo veiculo)
@@ -108,6 +102,7 @@ namespace GestaoFrota.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
+
                     if (!VeiculoExists(veiculo.Id))
                     {
                         return NotFound();
@@ -123,7 +118,6 @@ namespace GestaoFrota.Controllers
             return View(veiculo);
         }
 
-        // Mostra a página de confirmação para apagar 
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -141,7 +135,6 @@ namespace GestaoFrota.Controllers
             return View(veiculo);
         }
 
-        // Apaga o veículo da base de dados  - o trigger regista em LogVeiculos
         [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -156,7 +149,6 @@ namespace GestaoFrota.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Verifica se o veículo existe na base de dados
         private bool VeiculoExists(int id)
         {
             return _context.Veiculos.Any(e => e.Id == id);

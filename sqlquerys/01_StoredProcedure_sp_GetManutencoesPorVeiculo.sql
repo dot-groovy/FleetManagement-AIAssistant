@@ -18,5 +18,4 @@ BEGIN
 END;
 GO
 
---todas as manutenções realizadas 
 EXEC dbo.sp_GetManutencoesPorVeiculo;

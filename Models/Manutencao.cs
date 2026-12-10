@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 namespace GestaoFrota.Models;
 
-// Modelo que representa uma manutenção de um veículo
 public class Manutencao
 {
     public int Id { get; set; }
@@ -21,6 +20,5 @@ public class Manutencao
     [Range(1, int.MaxValue, ErrorMessage = "Selecione um Veículo")]
     public int VeiculoId { get; set; }
 
-    // Veículo a que esta manutenção pertence
     public Veiculo? Veiculo { get; set; }
 }

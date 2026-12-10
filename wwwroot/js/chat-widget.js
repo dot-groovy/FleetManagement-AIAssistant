@@ -1,4 +1,5 @@
 (() => {
+
     const CHAVE_HISTORICO = 'chat-historico';
     const CHAVE_ABERTO = 'chat-aberto';
     const CHAVE_IDIOMA = 'chat-idioma';
@@ -38,7 +39,7 @@
 
     const widget = document.getElementById('chat-widget');
     if (!widget) {
-        // Sem widget = sem sessão iniciada: apaga a conversa do utilizador anterior
+
         sessionStorage.removeItem(CHAVE_HISTORICO);
         return;
     }
@@ -57,7 +58,6 @@
     let historico = JSON.parse(sessionStorage.getItem(CHAVE_HISTORICO) ?? '[]');
     let idioma = sessionStorage.getItem(CHAVE_IDIOMA) === 'en' ? 'en' : 'pt';
 
-    // textContent evita XSS
     function desenhar(tipo, texto) {
         const div = document.createElement('div');
         div.className = `chat-msg ${tipo}`;

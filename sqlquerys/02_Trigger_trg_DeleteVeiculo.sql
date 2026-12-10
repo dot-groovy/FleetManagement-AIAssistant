@@ -21,7 +21,7 @@ ON dbo.Veiculos
 AFTER DELETE
 AS
 BEGIN
-    SET NOCOUNT ON; --mensagem de contagens não sao enviadas
+    SET NOCOUNT ON;
 
     INSERT INTO dbo.LogVeiculos (VeiculoId)
     SELECT d.Id
@@ -29,7 +29,5 @@ BEGIN
 END;
 GO
 
---ver registros mais recentes.
 SELECT * FROM dbo.LogVeiculos
 ORDER BY DataAcao DESC;
-

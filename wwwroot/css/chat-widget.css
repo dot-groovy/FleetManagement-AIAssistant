@@ -34,7 +34,6 @@
   overflow: hidden;
 }
 
-/* display: flex anularia o atributo hidden */
 .chat-painel[hidden] {
   display: none;
 }

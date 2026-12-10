@@ -14,19 +14,16 @@ namespace GestaoFrota.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Construtor - recebe acesso à base de dados
         public MotoristasController(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        // Lista todos os motoristas
         public async Task<IActionResult> Index()
         {
             return View(await _context.Motoristas.ToListAsync());
         }
 
-        // Mostra os detalhes de um motorista
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -42,13 +39,11 @@ namespace GestaoFrota.Controllers
             return View(motorista);
         }
 
-        // Mostra o formulário para criar um motorista
         public IActionResult Create()
         {
             return View();
         }
 
-        // Guarda o novo motorista na base de dados
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Nome,NIF,Carta,Telefone")] Motorista motorista)
@@ -62,7 +57,6 @@ namespace GestaoFrota.Controllers
             return View(motorista);
         }
 
-        // Mostra o formulário para editar um motorista
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -77,7 +71,6 @@ namespace GestaoFrota.Controllers
             return View(motorista);
         }
 
-        // Guarda as alterações do motorista na base de dados
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,NIF,Carta,Telefone")] Motorista motorista)
@@ -95,6 +88,7 @@ namespace GestaoFrota.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
+
                     if (!MotoristaExists(motorista.Id))
                     {
                         return NotFound();
@@ -109,7 +103,6 @@ namespace GestaoFrota.Controllers
             return View(motorista);
         }
 
-        // Mostra a página de confirmação para apagar 
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -126,7 +119,6 @@ namespace GestaoFrota.Controllers
             return View(motorista);
         }
 
-        // Apaga o motorista da base de dados 
         [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -141,7 +133,6 @@ namespace GestaoFrota.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Verifica se o motorista existe na base de dados
         private bool MotoristaExists(int id)
         {
             return _context.Motoristas.Any(e => e.Id == id);
